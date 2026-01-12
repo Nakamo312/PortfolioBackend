@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали проекта</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #343a40;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            font-weight: bold;
+        }
+
+        .url-link {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .url-link:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+
+        .no-url {
+            font-style: italic;
+            color: #6c757d;
+        }
+
+        .created-updated {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ project.name }}</h1>
+
+        <p><strong>Описание:</strong> {% if project.description %}{{ project.description }}{% else %}<span class="no-url">Описание отсутствует</span>{% endif %}</p>
+
+        <p class="created-updated"><strong>Создан:</strong> {{ project.created_at }}</p>
+        <p class="created-updated"><strong>Обновлен:</strong> {{ project.update_at }}</p>
+
+        {% if project.source_url %}
+            <p><strong>Исходный код:</strong> <a href="{{ project.source_url }}" class="url-link">Перейти на GitHub</a></p>
+        {% else %}
+            <p><strong>Исходный код:</strong> <span class="no-url">Не указан</span></p>
+        {% endif %}
+
+        {% if project.demo_url %}
+            <p><strong>Демо:</strong> <a href="{{ project.demo_url }}" class="url-link">Посмотреть демо</a></p>
+        {% else %}
+            <p><strong>Демо:</strong> <span class="no-url">Не указано</span></p>
+        {% endif %}
+    </div>
+</body>
+</html>
